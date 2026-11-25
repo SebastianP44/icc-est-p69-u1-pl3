@@ -46,12 +46,29 @@ public class Incidente implements Comparable<Incidente> {
     public LocalDateTime getRegistradoEn() {
         return registradoEn;
     }
+    //Alternatina de comparador: Comparator<Incidente> comparador = 
+    private int cantidadDeServicios(){
+        return servicios.size()
+    }
 
     @Override
     public int compareTo(Incidente otro) {
-        // TODO C: definir y utilizar aquí un Comparator<Incidente> compuesto.
-        throw new UnsupportedOperationException("C: compareTo pendiente");
-    }
+            return Comparator
+            .comparingint(Incidente :: getSeveridad)
+            .thenComparingint(Incidente :: getMinutosRestantes)
+            .thenComparing(Incidente :: cantidadDeServicios()).reversed()
+            .thenComparing((Incidente i) ->{
+                int sumUserA = 0;
+                for(ServicioAfectado servicioAfectado : i.getServicios()){
+                    sumUserA += servicioAfectado.usuariosAfectadosTotal();
+                }
+                return sumUserA;
+            })
+            .thenComparing(Incidente :: getRegistradoEn)
+            .thenComparing(Incidente :: getCodigo);
+            .compare(this, otro);
+        }
+
 
     @Override
     public String toString() {

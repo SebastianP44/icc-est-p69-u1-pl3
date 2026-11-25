@@ -5,12 +5,19 @@ import models.Incidente;
 
 public class IncidenteController {
     public List<Incidente> sort(List<Incidente> incidentes) {
-        // TODO S: ordenar la misma lista con List.sort y el orden natural; devolverla.
-        throw new UnsupportedOperationException("S: sort pendiente");
+        incidentes.sort(null);
+        return incidentes;
     }
 
     public int busquedaBinaria(List<Incidente> incidentes, Incidente objetivo) {
-        // TODO B: implementar búsqueda binaria utilizando compareTo.
-        throw new UnsupportedOperationException("B: búsqueda pendiente");
+        int low = 0;
+        int high = incidentes.size() -1;
+        while (low <= high){
+            int mid = (low + high)/2;
+            if(incidentes.get(mid).compareTo(objetivo); 
+            if(mid == 0)
+            return mid;
+        )
+        }
     }
 }
