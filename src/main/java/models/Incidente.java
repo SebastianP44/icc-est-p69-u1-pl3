@@ -59,7 +59,7 @@ public int compareTo(Incidente otro) {
     .thenComparing(i -> -i.getServicios().size())
     .thenComparing(i -> { 
         long total = 0L;
-        for(ServicioAfectado s : i .getServicios()){
+        for(ServicioAfectado s : i.getServicios()){
             total += s.usuariosAfectados();
         }
         return total;
