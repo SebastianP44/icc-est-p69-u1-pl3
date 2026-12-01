@@ -48,28 +48,62 @@ public class Incidente implements Comparable<Incidente> {
     }
     //Alternatina de comparador: Comparator<Incidente> comparador = 
     private int cantidadDeServicios(){
-        return servicios.size()
+        return servicios.size();
     }
 
     @Override
-    public int compareTo(Incidente otro) {
-            return Comparator
-            .comparingint(Incidente :: getSeveridad)
-            .thenComparingint(Incidente :: getMinutosRestantes)
-            .thenComparing(Incidente :: cantidadDeServicios()).reversed()
-            .thenComparing((Incidente i) ->{
-                int sumUserA = 0;
-                for(ServicioAfectado servicioAfectado : i.getServicios()){
-                    sumUserA += servicioAfectado.usuariosAfectadosTotal();
-                }
-                return sumUserA;
-            })
-            .thenComparing(Incidente :: getRegistradoEn)
-            .thenComparing(Incidente :: getCodigo);
-            .compare(this, otro);
+public int compareTo(Incidente otro) {
+    Comparator<Incidente> comparador = Comparator
+    .comparingInt(Incidente :: getSeveridad)
+    .thenComparingInt(Incidente :: getMinutosRestantes)
+    .thenComparing(i -> -i.getServicios().size())
+    .thenComparing(i -> { 
+        long total = 0L;
+        for(ServicioAfectado s : i .getServicios()){
+            total += s.usuariosAfectados();
         }
+        return total;
+    }, Comparator.reverseOrder())
+    .thenComparing(Incidente :: getRegistradoEn)
+    .thenComparing(Incidente :: getCodigo, String.CASE_INSENSITIVE_ORDER);
+    return comparador.compare(this, otro);
 
+}
+//     Comparator<Incidente> comparador =
+//             Comparator.comparingInt(Incidente::getSeveridad)
+//                       .thenComparingInt(Incidente::getMinutosRestantes)
+//                       .thenComparing(
+//                               Comparator.comparingInt(Incidente::cantidadDeServicios)
+//                                         .reversed()
+//                       )
+//                       .thenComparingInt(i -> {
+//                           int suma = 0;
+//                           for (ServicioAfectado sa : i.getServicios()) {
+//                               suma += sa.usuariosAfectadosTotal();
+//                           }
+//                           return suma;
+//                       })
+//                       .thenComparing(Incidente::getRegistradoEn)
+//                       .thenComparing(Incidente::getCodigo);
 
+//     return comparador.compare(this, otro);
+// }
+
+        //     return Comparator
+        //     .comparingint(Incidente :: getSeveridad)
+        //     .thenComparingint(Incidente :: getMinutosRestantes)
+        //     .thenComparingint(Incidente :: cantidadDeServicios()).reversed()
+        //     .thenComparing((Incidente i) ->{
+        //         int sumUserA = 0;
+        //         for(ServicioAfectado servicioAfectado : i.getServicios()){
+        //             sumUserA += servicioAfectado.usuariosAfectadosTotal();
+        //         }
+        //         return sumUserA;
+        //     })
+        //     .thenComparing(Incidente :: getRegistradoEn)
+        //     .thenComparing(Incidente :: getCodigo)
+        //     .compare(this, otro);
+        // }
     @Override
     public String toString() {
         return "%s | severidad=%d | minutos=%d | servicios=%d | fecha=%s"
